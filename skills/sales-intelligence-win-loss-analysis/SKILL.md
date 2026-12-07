@@ -8,7 +8,7 @@ Read `references/shared/action-contract.md` before writing the output; every out
 
 **Execution contract (AI-agnostic).** Read `references/shared/evidence-ladder.md`, `references/shared/guardrails.md`, and `references/shared/action-contract.md` before writing the output. When structured input is available, run the implemented scripts under `scripts/` (`python3 scripts/<name>.py ...`) and use their JSON stdout verbatim. For any unimplemented script, do not invent its output: state that the step is unavailable, apply the method qualitatively, and report only numbers the user supplied or that an implemented script produced.
 
-**Implementation status (v0.1.0).** Implemented and tested: `action_contract_check.py`. Not yet implemented: `kappa.py`, `number_trace.py`, `reason_tally.py`, `render_numbers.py`, `stratified_rates.py`, `validate_schema.py`, `win_rates.py`. Where a named script is not yet implemented, do not invent its output: say that the step is unavailable, state the method from this file, and report only numbers the user supplied or that an implemented script produced.
+**Implementation status (v0.1.1).** Implemented and tested: `action_contract_check.py`, `validate_schema.py`. Not yet implemented: `kappa.py`, `number_trace.py`, `reason_tally.py`, `render_numbers.py`, `stratified_rates.py`, `win_rates.py`. Where a named script is not yet implemented, do not invent its output: say that the step is unavailable, state the method from this file, and report only numbers the user supplied or that an implemented script produced.
 
 **Job.** An honest explanation of outcomes across deals, separating what the data shows from what people say.
 

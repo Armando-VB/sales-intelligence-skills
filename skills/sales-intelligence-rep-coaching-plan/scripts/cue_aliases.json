@@ -1,0 +1,51 @@
+{
+  "aliases": {
+    "pushed twice": "push_count",
+    "reference-class P50": "results.reference_class.p50",
+    "the reference-class P50": "results.reference_class.p50"
+  },
+  "events": [
+    "snapshot",
+    "quarter close",
+    "actuals posted",
+    "deal created",
+    "stage change"
+  ],
+  "fields": [
+    "opportunity_id",
+    "account_id",
+    "owner_id",
+    "opp_type",
+    "created_date",
+    "stage",
+    "stage_entered_date",
+    "amount",
+    "close_date",
+    "forecast_category",
+    "status",
+    "closed_date",
+    "loss_reason",
+    "competitor",
+    "segment",
+    "source",
+    "product",
+    "next_step_date",
+    "last_activity_date",
+    "push_count",
+    "snapshot_date",
+    "period",
+    "target",
+    "actuals",
+    "forecast_submissions",
+    "activity_log",
+    "usage_log",
+    "interventions",
+    "price_lines",
+    "days_in_stage",
+    "period_week"
+  ],
+  "paths": [
+    "inputs.",
+    "results."
+  ]
+}

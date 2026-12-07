@@ -21,7 +21,7 @@ def test_distribution_goldens(fx):
     a, b = r["reference_class"], r["size_sensitivity"]
     assert a["ev_open"] == pytest.approx(2130.74, abs=0.01) and b["ev_open"] == pytest.approx(2387.75, abs=0.01)
     assert a["p_ge_target"] == pytest.approx(0.2748, abs=1e-4) and b["p_ge_target"] == pytest.approx(0.4045, abs=1e-4)
-    assert a["p_ge_3470"] == pytest.approx(0.6633, abs=1e-4)
+    assert a["p_ge_calls"]["3470"] == pytest.approx(0.6633, abs=1e-4)
     assert (a["p10"], a["p50"], a["p90"]) == (2920, 3750, 4690)
     assert (b["p10"], b["p50"], b["p90"]) == (3180, 4010, 4920)
     assert a["sd"] == pytest.approx(672.6, abs=0.05) and b["sd"] == pytest.approx(663.1, abs=0.05)

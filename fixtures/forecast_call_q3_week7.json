@@ -1,6 +1,7 @@
 {
   "_note": "Synthetic fixture: Q3 week 7 summary tables for sales-intelligence-forecast-call and sales-intelligence-pipeline-review golden tests. Figures are invented for testing, not findings. Amounts in $k.",
   "period": "Q3", "week_of_period": 7, "target": 4200, "closed_to_date": 1650,
+  "submitted_calls": [3470],
   "split_min_n": 30, "push_threshold": 2,
   "deals": [
     {"id":"D01","stage":"S5","amount":420,"category":"commit","pushes":0,"days_since_activity":3},
