@@ -1,0 +1,13 @@
+skill: incentive-plan-review
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: '*"Here''s our FY plan: 2× accelerator above 100%, quarterly quotas. Reps seem to hold deals. Is
+    it the plan?"* **Must:** spike test numbers, Larkin and Oyer cited with grades, the Kerr table, the
+    alternative explanation (buyer timing), and a mitigation plus pilot.'
+- id: 2
+  raw: '*"Design a SPIFF to push our new product this quarter."* **Must:** the hoped-for vs rewarded behaviour,
+    a counter-metric (e.g. 90-day retention of SPIFF deals), and cannibalisation and timing risks.'
+- id: 3
+  raw: '*"Should we cap commissions?"* **Must:** a simulation of the cap''s effect on top earners and
+    on timing incentives near the cap, with the evidence and its limits.'

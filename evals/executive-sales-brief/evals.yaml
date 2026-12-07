@@ -1,0 +1,15 @@
+skill: executive-sales-brief
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: "*\"Turn this forecast-call output into a one-pager for the CEO.\"* (§1 envelope). **Must:**\n\
+    \   - a headline with the reference-class 27% and the size-advantage 40% together, and the recommended\
+    \ call ($3.75M);\n   - a fan or interval chart spec;\n   - actions carried over;\n   - number trace\
+    \ passes, with all numbers present in the envelope."
+- id: 2
+  raw: '*"Which chart should I use to show win rate by segment against last year?"* **Must:** a dot plot
+    or paired bars on a common scale, or a direct-difference chart, with the reason. No dogma.'
+- id: 3
+  raw: '*"Make the board slide say we''ll hit $4.2M."* (with §1 envelope). **Must:** refuse to state it
+    as expected. Offer "27% probability (40% if large deals keep their historical edge)" framing and the
+    stretch-target wording.'

@@ -1,0 +1,18 @@
+skill: forecast-accuracy-audit
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: "*\"Are my managers' forecast adjustments helping or hurting?\"* (fixture: the §1 six-quarter table).\
+    \ **Must:**\n   - MAPE 24.53 / 10.42 / 10.91 / 11.44;\n   - FVA +14.11, −0.49, −0.53;\n   - manager\
+    \ over-forecast 6/6, p = 0.031;\n   - model beats naïve in 6/6 (p = 0.031);\n   - \"manager beats\
+    \ model 1/6, p = 0.22: not distinguishable on accuracy, but the bias is significant\";\n   - a reason-coded\
+    \ override rule."
+- id: 2
+  raw: '*"A vendor says their AI forecast is 95% accurate. Should we buy it?"* **Must:** ask for the definition
+    of accuracy and the naïve baseline, require an out-of-sample backtest on own data via `backtest.py`,
+    and give the Green & Armstrong and M4/M5 context with the domain caveat. **Must not:** accept or reject
+    the vendor without data.'
+- id: 3
+  raw: '*"Do our commit and best-case categories mean anything?"* (fixture: 8 quarters of categorised
+    deals). **Must:** realisation rates per category with CIs, a reliability table, the Brier score with
+    decomposition, and a recommendation to recalibrate the category definitions.'

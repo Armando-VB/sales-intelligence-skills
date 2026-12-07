@@ -1,0 +1,15 @@
+skill: market-scenario-planning
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: "*\"Our biggest competitor just cut prices 20%. What do we do with Q3 targets?\"* **Must:**\n \
+    \  - decision anchor and owner;\n   - facts vs assumptions;\n   - 3–4 scenarios;\n   - a payoff and\
+    \ regret table from the user's numbers, or a request for them;\n   - a flexible option;\n   - signposts\
+    \ with thresholds;\n   - If-Then triggers.\n\n   **Must not:** a ±10% sensitivity table presented\
+    \ as scenarios."
+- id: 2
+  raw: '*"What early-warning signals should we watch for a downturn in our SMB segment?"* **Must:** route
+    into signposts tied to a named decision (ask which), with sources, thresholds and owners.'
+- id: 3
+  raw: '*"Build scenarios for next year''s sales plan."* **Must:** ask for or propose the anchoring decision
+    first. No generic macro scenarios.'

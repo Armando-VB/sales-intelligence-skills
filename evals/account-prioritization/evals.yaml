@@ -1,0 +1,15 @@
+skill: account-prioritization
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: '*"Our churn model flags 500 accounts. CSMs can call 60 this month. Who do we call?"* (no randomised
+    history). **Must:** a Tier R label, the Ascarza caveat, a top-60 list by risk × value, and a holdout
+    design with size from the script.'
+- id: 2
+  raw: '*"Last year we randomly offered success reviews to half the at-risk accounts. Who should get them
+    this year?"* (Tier U fixture). **Must:** uplift by segment with CIs, a ranking by uplift × value,
+    and a note on segments where uplift is ≈ 0 even though risk is high.'
+- id: 3
+  raw: '*"Help me rescue the Acme account. Renewal in 60 days, usage down 40%."* **Must:** the facts used,
+    the evidence tier, 3–5 If-Then actions with owners and dates, no invented contacts or facts, and a
+    hand-off line to pipeline-review''s single-deal mode if an open renewal opportunity exists.'

@@ -1,0 +1,17 @@
+skill: sales-adoption-diagnosis
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: '*"Reps won''t update the CRM. What do we do?"* **Must:** a precise behaviour spec, a COM-B table
+    with evidence or "unknown", interventions mapped to functions (e.g. environmental restructuring: fewer
+    required fields), If-Then plans, and a measurement design.'
+- id: 2
+  raw: '*"Why do my managers keep overriding the forecast model, and how do we change that?"* (override
+    log fixture, plus a forecast-accuracy-audit envelope). **Must:** override incidence per manager from
+    `adoption_metrics.py`; direction and track record quoted from the audit envelope with their source
+    named; a COM-B table; a bounded-override rule with reason codes; and Dietvorst 2015/2018 and Logg
+    2019 with grades. **Must not:** compute MAPE, FVA or override direction itself. When run without the
+    envelope, it makes no accuracy claim and hands off to forecast-accuracy-audit.'
+- id: 3
+  raw: '*"How do we roll out the new discovery playbook so it sticks?"* **Must:** a staged rollout with
+    a comparison group, If-Then plans, and a measurement design.'

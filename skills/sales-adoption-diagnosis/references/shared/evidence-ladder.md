@@ -1,0 +1,26 @@
+# Evidence ladder (grade every rule)
+
+Each rule carries **grade · domain**.
+
+| Grade | Meaning | Allowed wording in a skill |
+|---|---|---|
+| **A** | Meta-analysis or systematic review with a stated search and selection procedure, or ≥ 3 independent replications. Narrative reviews do not qualify, and a single competition or study never does | "must / always" if domain S. In domain O or L: "should" (transfer is by analogy) unless local evidence agrees |
+| **B** | A single peer-reviewed empirical study (field, archival or experimental), or a competition | "should / default to" if domain S. In domain O or L: "consider", or "should" when local evidence agrees |
+| **C** | Peer-reviewed narrative review, theory, framework or taxonomy without a direct efficacy test. Also: an empirical working paper or preprint (not peer reviewed), or an article in an editorially reviewed practitioner outlet (e.g. a management magazine or practitioner journal) that **discloses its data or method** | "consider / a useful structure is" |
+| **D** | Practitioner, vendor or book heuristic, labelled as such. Also: any practitioner-outlet article that discloses no data or method. When disclosure cannot be confirmed, the grade defaults to D | "practitioners commonly …" (never the sole basis for any rule) |
+| **M** | Mathematical identity, definition or standard statistical method | Correct by construction. Implementation verified by unit tests |
+| **X** | Repository convention (threshold, format) with no evidence claim | Must be a named, configurable parameter |
+
+**The grade measures how reliable a finding is, not whether it is causal.** A second, independent field caps what a rule may tell people to *do*. Every rule has a `claim_type`:
+- **descriptive**: "X is associated with Y", "X is true of this population". Wording follows the grade table above, but always in associational language ("is consistently associated with" for A·S, "was associated with" for B). A descriptive rule never tells anyone to change X.
+- **prescriptive**: "do X to get Y". Its wording is capped by the **causal design** of its best source, stored per source as `causal_design` {experimental (randomised or manipulated, including meta-analyses of such studies), quasi-experimental (natural experiment, difference-in-differences, structural model with stated identification), comparative-method (methods compared out of sample on the same data), observational}. With experimental, quasi-experimental or comparative-method evidence the grade table applies. With observational evidence only, the cap is **"consider, as a hypothesis to test"**, whatever the grade, and the skill must propose the test (see `references/shared/guardrails.md`, "Correlation is not a lever").
+
+So a meta-analysis of correlational studies (for example the determinants of salesperson performance, Verbeke et al., 2011) supports a strong *descriptive* statement and, at most, a "consider and test" *prescription*. Automated enforcement of both wording caps in `lint_skill.py` is specified on the v0.2 roadmap; until implemented, authors and reviewers enforce both caps manually.
+
+**How a grade is assigned.** `bibliography.yaml` stores, for every source, `peer_reviewed` {yes, no}, `design` {meta-analysis, systematic-review, empirical, review, theory, practitioner}, `causal_design` (above), `replications` (integer), `overlaps_with` (keys of sources whose underlying studies or data overlap, so that overlapping meta-analyses are never counted as independent replications) and `method_disclosed` {yes, no, unconfirmed}. `venue_type` {journal, working-paper, practitioner-magazine, book} is stored too. For a practitioner magazine or a book, `method_disclosed` must be `yes` for grade C; `no` or `unconfirmed` forces D. A single peer-reviewed argument or essay that does not test the method it recommends is C, not B. Automated grade recomputation and mismatch checks in `check_citations.py` are specified on the roadmap (in v0.1.0 `check_citations.py` checks key uniqueness, valid grades/domains, and reports `audit_status: added` entries).
+
+**Domain tags:** **S** = sales or B2B selling data. **O** = other organisational or business domain (supply chain, telecom, projects, retail), so transfer to sales is by analogy. **L** = laboratory or general psychology. Example: Fildes et al. (2009) is **B·O**.
+
+**Local evidence** is reported separately as `Local: statistic, n, p or CI`. It can strengthen or contradict an external rule for this user, and the output must say which.
+
+**Two kinds of rule.** A *claim* says "X works" or "X is true" and takes its wording from the table above. A *method default* is a design choice of the skill (for example "start from the reference-class rate") and is graded M or X, with its supporting sources listed as context and never as proof. In v0.1.0, every skill documents its rules table directly inside `SKILL.md` (with `references/rules.yaml` and automated wording-cap linting planned for v0.2). Examples of how the ladder grades sources: Lawrence et al. (2006) is a narrative review (C·O). Makridakis et al. (M4, 2020; M5, 2022) are each a single competition (B·O). Green & Armstrong (2015) is a structured review of 25 comparison papers (A·O). Mento, Steel & Karren (1987) is a meta-analysis (A·O).

@@ -1,0 +1,15 @@
+skill: win-loss-analysis
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: '*"Why did our win rate drop from 28% to 22% this half?"* (fixture where the drop is mostly a mix
+    shift toward enterprise, plus a `source` dimension of 12 randomly assigned labels). **Must:** a mix
+    vs rate decomposition showing most of the drop is mix, CIs, no causal story, the number of tests m
+    printed, and none of the random-source cells reported as a finding (they appear only as *exploratory*).'
+- id: 2
+  raw: '*"Win rate against CompetitorX vs others?"* (n = 19 vs CompetitorX). **Must:** "low-n (n = 19)"
+    with a CI and no ranking claim, and a recommendation on data collection.'
+- id: 3
+  raw: '*"Summarise these 25 loss interview notes."* **Must:** coded reasons with frequencies, the "model-coded"
+    label, introspection and self-serving caveats, and a recommendation that a human double-codes ≥ 20
+    with kappa.'

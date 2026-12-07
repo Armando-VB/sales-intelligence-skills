@@ -1,0 +1,822 @@
+# Sales Intelligence Skills bibliography (v0.1.0).
+# audit_status 'added' = NOT yet checked against DOI/publisher record: treat as unverified.
+version: 0.1.0
+entries:
+- num: '1'
+  key: ansoff1975
+  authors_year: Ansoff, H. I. (1975)
+  title_venue: Managing strategic surprise by response to weak signals. *California Management Review*,
+    18(2), 21–33.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: weak signals.
+  checked_on: null
+- num: '2'
+  key: ascarza2018
+  authors_year: Ascarza, E. (2018)
+  title_venue: 'Retention futility: Targeting high-risk customers might be ineffective. *Journal of Marketing
+    Research*, 55(1), 80–98.'
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: target by uplift, not risk.
+  checked_on: 2026-12-06 (audit)
+- num: '3'
+  key: barnett2005
+  authors_year: Barnett, A. G., van der Pols, J. C., & Dobson, A. J. (2005)
+  title_venue: 'Regression to the mean: what it is and how to deal with it. *International Journal of
+    Epidemiology*, 34(1), 215–220.'
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '4'
+  key: brier1950
+  authors_year: Brier, G. W. (1950)
+  title_venue: Verification of forecasts expressed in terms of probability. *Monthly Weather Review*,
+    78(1), 1–3.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: (audit names Brier scores)
+  finding_used: ''
+  checked_on: null
+- num: '5'
+  key: brynjolfsson2011
+  authors_year: Brynjolfsson, E., Hitt, L. M., & Kim, H. H. (2011)
+  title_venue: 'Strength in numbers: How does data-driven decisionmaking affect firm performance? Working
+    paper (SSRN).'
+  grade: C
+  domain: O
+  grade_note: (working paper; correlational)
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '6'
+  key: brynjolfsson2016
+  authors_year: Brynjolfsson, E., & McElheran, K. (2016)
+  title_venue: 'The rapid adoption of data-driven decision-making. *American Economic Review: Papers &
+    Proceedings*, 106(5), 133–139.'
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '7'
+  key: campbell1979
+  authors_year: Campbell, D. T. (1979)
+  title_venue: Assessing the impact of planned social change. *Evaluation and Program Planning*, 2(1),
+    67–90.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '8'
+  key: chung2014
+  authors_year: Chung, D. J., Steenburgh, T., & Sudhir, K. (2014)
+  title_venue: Do bonuses enhance sales productivity? A dynamic structural analysis of bonus-based compensation
+    plans. *Marketing Science*, 33(2), 165–187.
+  grade: B
+  domain: S
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '9'
+  key: churchill1985
+  authors_year: Churchill, G. A., Ford, N. M., Hartley, S. W., & Walker, O. C. (1985)
+  title_venue: 'The determinants of salesperson performance: A meta-analysis. *Journal of Marketing Research*,
+    22(2), 103–118.'
+  grade: A
+  domain: S
+  grade_note: '(correlational; `overlaps_with: verbeke2011`, so it adds no independent weight)'
+  audit_status: verified
+  status_note: ''
+  finding_used: historical context only.
+  checked_on: 2026-12-06 (audit)
+- num: '10'
+  key: cleveland1984
+  authors_year: Cleveland, W. S., & McGill, R. (1984)
+  title_venue: 'Graphical perception: Theory, experimentation, and application to the development of graphical
+    methods. *JASA*, 79(387), 531–554; and (1985) *Science*, 229(4716), 828–833.'
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: /C
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: 10a
+  key: croston1972
+  authors_year: Croston, J. D. (1972)
+  title_venue: Forecasting and stock control for intermittent demands. *Operational Research Quarterly*,
+    23(3), 289–303.
+  grade: M
+  domain: ''
+  grade_note: (method)
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '11'
+  key: cohen1960
+  authors_year: Cohen, J. (1960)
+  title_venue: A coefficient of agreement for nominal scales. *Educational and Psychological Measurement*,
+    20(1), 37–46.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '12'
+  key: day2006
+  authors_year: Day, G. S., & Schoemaker, P. J. H. (2006)
+  title_venue: '*Peripheral Vision*. Harvard Business School Press.'
+  grade: D
+  domain: O
+  grade_note: (book)
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '13'
+  key: dietvorst2015
+  authors_year: Dietvorst, B. J., Simmons, J. P., & Massey, C. (2015)
+  title_venue: 'Algorithm aversion. *JEP: General*, 144(1), 114–126.'
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: corrected
+  status_note: ("15–97%" removed)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '14'
+  key: dietvorst2018
+  authors_year: Dietvorst, B. J., Simmons, J. P., & Massey, C. (2018)
+  title_venue: Overcoming algorithm aversion. *Management Science*, 64(3), 1155–1170.
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '15'
+  key: fildes2009
+  authors_year: Fildes, R., Goodwin, P., Lawrence, M., & Nikolopoulos, K. (2009)
+  title_venue: Effective forecasting and judgmental adjustments. *International Journal of Forecasting*,
+    25(1), 3–23.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '16'
+  key: flyvbjerg2006
+  authors_year: Flyvbjerg, B. (2006)
+  title_venue: 'From Nobel Prize to project management: Getting risks right. *Project Management Journal*,
+    37(3), 5–15.'
+  grade: C
+  domain: O
+  grade_note: (peer-reviewed argument with illustrative cases; it does not test the efficacy of reference-class
+    forecasting)
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '17'
+  key: gilliland2010
+  authors_year: Gilliland, M. (2010)
+  title_venue: '*The Business Forecasting Deal*. Wiley (SAS). FVA method.'
+  grade: D
+  domain: ''
+  grade_note: ''
+  audit_status: verified
+  status_note: (method)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '18'
+  key: gollwitzer1999
+  authors_year: Gollwitzer, P. M. (1999)
+  title_venue: Implementation intentions. *American Psychologist*, 54(7), 493–503.
+  grade: C
+  domain: L
+  grade_note: (theory)
+  audit_status: corrected
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '19'
+  key: gollwitzer2006
+  authors_year: Gollwitzer, P. M., & Sheeran, P. (2006)
+  title_venue: 'Implementation intentions and goal achievement: A meta-analysis. *Advances in Experimental
+    Social Psychology*, 38, 69–119.'
+  grade: A
+  domain: L
+  grade_note: ''
+  audit_status: corrected
+  status_note: (d = 0.65)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '20'
+  key: granger1969
+  authors_year: Granger, C. W. J. (1969)
+  title_venue: Prediction with a generalized cost of error function. *Operational Research Quarterly*,
+    20(2), 199–207.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '21'
+  key: green2015
+  authors_year: Green, K. C., & Armstrong, J. S. (2015)
+  title_venue: 'Simple versus complex forecasting: The evidence. *Journal of Business Research*, 68(8),
+    1678–1685.'
+  grade: A
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '22'
+  key: gupta2006
+  authors_year: Gupta, S., et al. (2006)
+  title_venue: Modeling customer lifetime value. *Journal of Service Research*, 9(2), 139–155.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '23'
+  key: harkin2016
+  authors_year: Harkin, B., et al. (2016)
+  title_venue: Does monitoring goal progress promote goal attainment? *Psychological Bulletin*, 142(2),
+    198–229.
+  grade: A
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit replacement)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '24'
+  key: heckman1979
+  authors_year: Heckman, J. J. (1979)
+  title_venue: Sample selection bias as a specification error. *Econometrica*, 47(1), 153–161.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '25'
+  key: heer2010
+  authors_year: Heer, J., & Bostock, M. (2010)
+  title_venue: Crowdsourcing graphical perception. *Proc. CHI 2010*, 203–212.
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '26'
+  key: hyndman2006
+  authors_year: Hyndman, R. J., & Koehler, A. B. (2006)
+  title_venue: Another look at measures of forecast accuracy. *International Journal of Forecasting*,
+    22(4), 679–688.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '27'
+  key: kahneman1993
+  authors_year: Kahneman, D., & Lovallo, D. (1993)
+  title_venue: Timid choices and bold forecasts. *Management Science*, 39(1), 17–31.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '28'
+  key: kaplan1992
+  authors_year: Kaplan, R. S., & Norton, D. P. (1992)
+  title_venue: The balanced scorecard. *Harvard Business Review*, 70(1), 71–79.
+  grade: D
+  domain: O
+  grade_note: (practitioner article; no disclosed data)
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '29'
+  key: kerr1975
+  authors_year: Kerr, S. (1975)
+  title_venue: On the folly of rewarding A, while hoping for B. *Academy of Management Journal*, 18(4),
+    769–783.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: corrected
+  status_note: (1975 original)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '30'
+  key: kluger1996
+  authors_year: Kluger, A. N., & DeNisi, A. (1996)
+  title_venue: The effects of feedback interventions on performance. *Psychological Bulletin*, 119(2),
+    254–284.
+  grade: A
+  domain: O
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '31'
+  key: kohavi2020
+  authors_year: Kohavi, R., Tang, D., & Xu, Y. (2020)
+  title_venue: '*Trustworthy Online Controlled Experiments*. Cambridge University Press.'
+  grade: D
+  domain: ''
+  grade_note: (book; method standard, used for wording of the experiment guardrail only)
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '32'
+  key: larkin2014
+  authors_year: Larkin, I. (2014)
+  title_venue: 'The cost of high-powered incentives: Employee gaming in enterprise software sales. *Journal
+    of Labor Economics*, 32(2), 199–227.'
+  grade: B
+  domain: S
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '33'
+  key: latham1975
+  authors_year: Latham, G. P., & Baldes, J. J. (1975)
+  title_venue: The "practical significance" of Locke's theory of goal setting. *Journal of Applied Psychology*,
+    60(1), 122–124.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '34'
+  key: lawrence2006
+  authors_year: Lawrence, M., Goodwin, P., O'Connor, M., & Önkal, D. (2006)
+  title_venue: 'Judgmental forecasting: A review of progress over the last 25 years. *International Journal
+    of Forecasting*, 22(3), 493–518.'
+  grade: C
+  domain: O
+  grade_note: (narrative review)
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '35'
+  key: locke2002
+  authors_year: Locke, E. A., & Latham, G. P. (2002)
+  title_venue: Building a practically useful theory of goal setting and task motivation. *American Psychologist*,
+    57(9), 705–717.
+  grade: C
+  domain: O
+  grade_note: (narrative synthesis; the meta-analytic support is Mento et al., 1987)
+  audit_status: verified
+  status_note: (body of work)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '36'
+  key: logg2019
+  authors_year: Logg, J. M., Minson, J. A., & Moore, D. A. (2019)
+  title_venue: Algorithm appreciation. *Organizational Behavior and Human Decision Processes*, 151, 90–103.
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '37'
+  key: makridakis2020
+  authors_year: Makridakis, S., Spiliotis, E., & Assimakopoulos, V. (2020)
+  title_venue: The M4 Competition. *International Journal of Forecasting*, 36(1), 54–74; (2022) M5 accuracy
+    competition. *IJF*, 38(4), 1346–1364.
+  grade: B
+  domain: O
+  grade_note: each (single competitions; domain caveat)
+  audit_status: corrected
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '38'
+  key: marn1992
+  authors_year: Marn, M. V., & Rosiello, R. L. (1992)
+  title_venue: Managing price, gaining profit. *Harvard Business Review*, 70(5), 84–94.
+  grade: D
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '39'
+  key: mellers2014
+  authors_year: Mellers, B., et al. (2014)
+  title_venue: Psychological strategies for winning a geopolitical forecasting tournament. *Psychological
+    Science*, 25(5), 1106–1115.
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: 39a
+  key: mento1987
+  authors_year: Mento, A. J., Steel, R. P., & Karren, R. J. (1987)
+  title_venue: 'A meta-analytic study of the effects of goal setting on task performance: 1966–1984. *Organizational
+    Behavior and Human Decision Processes*, 39(1), 52–83.'
+  grade: A
+  domain: O
+  grade_note: ''
+  audit_status: added
+  status_note: (meta-analysis; replaces Locke & Latham 2002 as the grade-A support for goal specificity)
+  finding_used: ''
+  checked_on: null
+- num: '40'
+  key: mezulis2004
+  authors_year: Mezulis, A. H., Abramson, L. Y., Hyde, J. S., & Hankin, B. L. (2004)
+  title_venue: Is there a universal positivity bias in attributions? *Psychological Bulletin*, 130(5),
+    711–747.
+  grade: A
+  domain: L
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '41'
+  key: michie2011
+  authors_year: Michie, S., van Stralen, M. M., & West, R. (2011)
+  title_venue: The behaviour change wheel. *Implementation Science*, 6, 42.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '42'
+  key: morlidge2014
+  authors_year: Morlidge, S. (2014)
+  title_venue: Forecast quality in the supply chain. *Foresight*, 33, 26–31.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: corrected
+  status_note: (9 datasets, ~17,500 products)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '43'
+  key: murphy1973
+  authors_year: Murphy, A. H. (1973)
+  title_venue: A new vector partition of the probability score. *Journal of Applied Meteorology*, 12(4),
+    595–600.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '44'
+  key: neslin2006
+  authors_year: Neslin, S. A., Gupta, S., Kamakura, W., Lu, J., & Mason, C. H. (2006)
+  title_venue: Defection detection. *Journal of Marketing Research*, 43(2), 204–211.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '45'
+  key: nisbett1977
+  authors_year: Nisbett, R. E., & Wilson, T. D. (1977)
+  title_venue: Telling more than we can know. *Psychological Review*, 84(3), 231–259.
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '46'
+  key: ordez2009
+  authors_year: Ordóñez, L. D., Schweitzer, M. E., Galinsky, A. D., & Bazerman, M. H. (2009)
+  title_venue: Goals gone wild. *Academy of Management Perspectives*, 23(1), 6–16.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '47'
+  key: oyer1998
+  authors_year: Oyer, P. (1998)
+  title_venue: Fiscal year ends and nonlinear incentive contracts. *Quarterly Journal of Economics*, 113(1),
+    149–185.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '48'
+  key: phadnis2015
+  authors_year: Phadnis, S., Caplice, C., Sheffi, Y., & Singh, M. (2015)
+  title_venue: Effect of scenario planning on field experts' judgment of long-range investment decisions.
+    *Strategic Management Journal*, 36(9), 1401–1411.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: corrected
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '49'
+  key: phadnis2014
+  authors_year: Phadnis, S., et al. (2014)
+  title_venue: Axiomatic foundation and a structured process for developing firm-specific Intuitive Logics
+    scenarios. *Technological Forecasting & Social Change*, 88, 122–139.
+  grade: C
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '50'
+  key: phadnis2022
+  authors_year: Phadnis, S. S., & Schoemaker, P. J. H. (2022)
+  title_venue: 'Visibility isn''t enough: Supply chains also need vigilance. *Management and Business
+    Review*, 2(2), 49–59.'
+  grade: D
+  domain: O
+  grade_note: (method disclosure unconfirmed, so default D)
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '51'
+  key: reinartz2000
+  authors_year: Reinartz, W. J., & Kumar, V. (2000)
+  title_venue: On the profitability of long-life customers in a noncontractual setting. *Journal of Marketing*,
+    64(4), 17–35.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '52'
+  key: savage1951
+  authors_year: Savage, L. J. (1951)
+  title_venue: The theory of statistical decision. *JASA*, 46(253), 55–67.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '53'
+  key: schoemaker1995
+  authors_year: Schoemaker, P. J. H. (1995)
+  title_venue: 'Scenario planning: A tool for strategic thinking. *Sloan Management Review*, 36(2), 25–40.'
+  grade: D
+  domain: O
+  grade_note: '(practitioner magazine; `method_disclosed: unconfirmed`, so default D)'
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '54'
+  key: schoemaker2025
+  authors_year: Schoemaker, P. J. H., & Phadnis, S. (2025)
+  title_venue: How to make scenario planning stick. *MIT Sloan Management Review*.
+  grade: D
+  domain: O
+  grade_note: (practitioner advice; no disclosed method)
+  audit_status: verified
+  status_note: ''
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '55'
+  key: schweitzer2004
+  authors_year: Schweitzer, M. E., Ordóñez, L., & Douma, B. (2004)
+  title_venue: Goal setting as a motivator of unethical behavior. *Academy of Management Journal*, 47(3),
+    422–432.
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '56'
+  key: segel2010
+  authors_year: Segel, E., & Heer, J. (2010)
+  title_venue: 'Narrative visualization: Telling stories with data. *IEEE TVCG*, 16(6), 1139–1148.'
+  grade: C
+  domain: ''
+  grade_note: ''
+  audit_status: corrected
+  status_note: (taxonomy)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '57'
+  key: spence1991
+  authors_year: Spence, I., & Lewandowsky, S. (1991)
+  title_venue: Displaying proportions and percentages. *Applied Cognitive Psychology*, 5(1), 61–77.
+  grade: B
+  domain: L
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '58'
+  key: steenburgh2008
+  authors_year: Steenburgh, T. J. (2008)
+  title_venue: 'Effort or timing: The effect of lump-sum bonuses. *Quantitative Marketing and Economics*,
+    6(3), 235–256.'
+  grade: B
+  domain: S
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '59'
+  key: syntetos2005_59
+  authors_year: Syntetos, A. A., Boylan, J. E., & Croston, J. D. (2005)
+  title_venue: On the categorization of demand patterns. *Journal of the Operational Research Society*,
+    56(5), 495–503.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: 59a
+  key: syntetos2005_59a
+  authors_year: Syntetos, A. A., & Boylan, J. E. (2005)
+  title_venue: The accuracy of intermittent demand estimates. *International Journal of Forecasting*,
+    21(2), 303–314.
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: bias-corrected Croston (SBA).
+  checked_on: null
+- num: '60'
+  key: tetlock2015
+  authors_year: Tetlock, P. E., & Gardner, D. (2015)
+  title_venue: '*Superforecasting*. Crown.'
+  grade: D
+  domain: ''
+  grade_note: (book summarising B-grade tournament evidence)
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '61'
+  key: verbeke2011
+  authors_year: Verbeke, W., Dietz, B., & Verwaal, E. (2011)
+  title_venue: 'Drivers of sales performance: A contemporary meta-analysis. *Journal of the Academy of
+    Marketing Science*, 39(3), 407–428.'
+  grade: A
+  domain: S
+  grade_note: '(meta-analysis of correlational studies: descriptive claims only; prescriptive use capped
+    at consider-and-test, §3.1)'
+  audit_status: verified
+  status_note: (audit-named)
+  finding_used: ''
+  checked_on: 2026-12-06 (audit)
+- num: '62'
+  key: wang1996
+  authors_year: Wang, R. Y., & Strong, D. M. (1996)
+  title_venue: 'Beyond accuracy: What data quality means to data consumers. *Journal of Management Information
+    Systems*, 12(4), 5–33.'
+  grade: B
+  domain: O
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '63'
+  key: weitzman1980
+  authors_year: Weitzman, M. L. (1980)
+  title_venue: The "ratchet principle" and performance incentives. *Bell Journal of Economics*, 11(1),
+    302–308.
+  grade: C
+  domain: O
+  grade_note: (theory)
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '64'
+  key: wilson1927
+  authors_year: Wilson, E. B. (1927)
+  title_venue: Probable inference, the law of succession, and statistical inference. *JASA*, 22(158),
+    209–212.
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '66'
+  key: benjamini1995
+  authors_year: Benjamini, Y., & Hochberg, Y. (1995)
+  title_venue: 'Controlling the false discovery rate: A practical and powerful approach to multiple testing.
+    *Journal of the Royal Statistical Society: Series B*, 57(1), 289–300.'
+  grade: M
+  domain: ''
+  grade_note: ''
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '67'
+  key: granger1974
+  authors_year: Granger, C. W. J., & Newbold, P. (1974)
+  title_venue: Spurious regressions in econometrics. *Journal of Econometrics*, 2(2), 111–120.
+  grade: B
+  domain: O
+  grade_note: (single simulation and empirical study)
+  audit_status: added
+  status_note: ''
+  finding_used: ''
+  checked_on: null
+- num: '65'
+  key: zoltners2000
+  authors_year: Zoltners, A. A., & Lorimer, S. E. (2000)
+  title_venue: 'Sales territory alignment: An overlooked productivity tool. *Journal of Personal Selling
+    & Sales Management*, 20(3), 139–150.'
+  grade: D
+  domain: S
+  grade_note: '(practitioner-oriented; `method_disclosed: unconfirmed`, so default D; never the sole basis
+    of a rule)'
+  audit_status: added
+  status_note: (audit names the authors' body of work)
+  finding_used: ''
+  checked_on: null

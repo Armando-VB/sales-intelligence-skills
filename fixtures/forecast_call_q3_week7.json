@@ -1,0 +1,50 @@
+{
+  "_note": "Synthetic fixture: Q3 week 7 summary tables for forecast-call and pipeline-review golden tests. Figures are invented for testing, not findings. Amounts in $k.",
+  "period": "Q3", "week_of_period": 7, "target": 4200, "closed_to_date": 1650,
+  "split_min_n": 30, "push_threshold": 2,
+  "deals": [
+    {"id":"D01","stage":"S5","amount":420,"category":"commit","pushes":0,"days_since_activity":3},
+    {"id":"D02","stage":"S5","amount":180,"category":"commit","pushes":1,"days_since_activity":6},
+    {"id":"D03","stage":"S4","amount":610,"category":"commit","pushes":0,"days_since_activity":4},
+    {"id":"D04","stage":"S4","amount":350,"category":"commit","pushes":2,"days_since_activity":19},
+    {"id":"D05","stage":"S4","amount":260,"category":"commit","pushes":0,"days_since_activity":2},
+    {"id":"D06","stage":"S4","amount":300,"category":"best_case","pushes":1,"days_since_activity":8},
+    {"id":"D07","stage":"S3","amount":900,"category":"best_case","pushes":0,"days_since_activity":5},
+    {"id":"D08","stage":"S3","amount":260,"category":"best_case","pushes":3,"days_since_activity":27},
+    {"id":"D09","stage":"S3","amount":220,"category":"pipeline","pushes":0,"days_since_activity":9},
+    {"id":"D10","stage":"S3","amount":180,"category":"pipeline","pushes":1,"days_since_activity":12},
+    {"id":"D11","stage":"S3","amount":150,"category":"best_case","pushes":0,"days_since_activity":3},
+    {"id":"D12","stage":"S2","amount":480,"category":"pipeline","pushes":0,"days_since_activity":7},
+    {"id":"D13","stage":"S2","amount":200,"category":"pipeline","pushes":2,"days_since_activity":33},
+    {"id":"D14","stage":"S2","amount":160,"category":"pipeline","pushes":0,"days_since_activity":10},
+    {"id":"D15","stage":"S2","amount":120,"category":"pipeline","pushes":0,"days_since_activity":4},
+    {"id":"D16","stage":"S1","amount":520,"category":"pipeline","pushes":0,"days_since_activity":15},
+    {"id":"D17","stage":"S1","amount":300,"category":"pipeline","pushes":1,"days_since_activity":41},
+    {"id":"D18","stage":"S1","amount":150,"category":"pipeline","pushes":0,"days_since_activity":6}
+  ],
+  "classes": {
+    "S1":      {"won":13,"n":212,"dollar_rate":0.065},
+    "S2":      {"won":24,"n":168,"dollar_rate":0.150},
+    "S3":      {"won":35,"n":121,"dollar_rate":null},
+    "S3|<2":   {"won":30,"n":83,"dollar_rate":0.420},
+    "S3|>=2":  {"won":5,"n":38,"dollar_rate":0.150},
+    "S4":      {"won":40,"n":77,"dollar_rate":null},
+    "S4|<2":   {"won":31,"n":46,"dollar_rate":0.760},
+    "S4|>=2":  {"won":9,"n":31,"dollar_rate":0.330},
+    "S5":      {"won":34,"n":42,"dollar_rate":0.880}
+  },
+  "pooled": {"pipeline":33300,"won_share_of_pipeline":0.36,"slip_rate":0.25,
+             "commit_value":15200,"commit_realised":10488},
+  "history": {
+    "quarters":["Q-6","Q-5","Q-4","Q-3","Q-2","Q-1"],
+    "actual":[3.20,4.30,3.00,4.60,3.70,4.10],
+    "naive":[3.50,3.20,4.30,3.00,4.60,3.70],
+    "model":[3.45,3.90,3.50,4.05,4.05,3.80],
+    "rep":[3.55,3.95,3.55,4.10,4.20,3.95],
+    "manager":[3.60,4.35,3.60,5.20,4.15,4.50],
+    "backtest_ev":[3.40,3.95,3.55,4.00,4.10,3.75],
+    "backtest_sd":[0.62,0.70,0.58,0.68,0.66,0.64],
+    "backtest_p10":[2.61,3.06,2.81,3.14,3.26,2.94],
+    "backtest_p90":[4.19,4.84,4.29,4.86,4.94,4.56]
+  }
+}
