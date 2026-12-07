@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pipeline coverage on the same reference classes forecast-call uses.
+"""Pipeline coverage on the same reference classes sales-intelligence-forecast-call uses.
 
 Raw = pipeline / gap. Required at this pipeline's own stage mix = pipeline / expected
 yield. The pooled historical-mix figure is context only. Usage: coverage.py --input f.json

@@ -4,7 +4,7 @@ This repository defines 15 job-oriented **Agent Skills** for commercial and reve
 
 ## 1. Design Principles
 
-1. **Job-first, not paper-first.** Each skill maps to a distinct operational job a sales leader, RevOps team, or manager asks for (`forecast-call`, `pipeline-review`, `win-loss-analysis`, `quota-capacity-planning`, etc.), with explicit hand-off boundaries so skills do not overlap.
+1. **Job-first, not paper-first.** Each skill maps to a distinct operational job a sales leader, RevOps team, or manager asks for (`sales-intelligence-forecast-call`, `sales-intelligence-pipeline-review`, `sales-intelligence-win-loss-analysis`, `sales-intelligence-quota-capacity-planning`, etc.), with explicit hand-off boundaries so skills do not overlap.
 2. **Evidence-graded rules.** Every analytical rule carries an evidence grade (`A`, `B`, `C`, `D`, `M`, `X`) and domain tag (`S` sales, `O` other organizational, `L` laboratory). Descriptive claims and prescriptive claims are separated: observational evidence alone caps prescriptions at *"consider, as a hypothesis to test"* (see `shared/references/evidence-ladder.md`).
 3. **Action-coupled outputs.** Every output closes with an **Action Contract**: a decision summary, a bounded table (<= 7 rows) of `If (observable cue) / Then / Owner / By / Check`, cited evidence, caveats, and decision-flipping inputs (see `shared/references/action-contract.md`).
 4. **No invented numbers.** Scripts use standard-library Python only, accept `--input` and `--seed` where stochastic, emit deterministic JSON to stdout, and exit with code `2` on missing required fields. Until cross-skill number-binding tools (`render_numbers.py`, `number_trace.py`) are implemented, agents must report only user-supplied values and exact script JSON outputs.
@@ -63,9 +63,9 @@ SalesIntelligenceSkills/
 
 Skills never call each other programmatically inside scripts; instead they compose via optional result envelopes (`references/shared/output-envelope.md`) and explicit hand-offs:
 
-- **Weekly Forecast:** `crm-data-readiness` -> `forecast-call` -> `pipeline-review` -> `executive-sales-brief`
-- **Quarter Close:** `forecast-accuracy-audit` -> `win-loss-analysis` -> `discount-leakage-analysis` -> `executive-sales-brief`
-- **Annual Planning:** `quota-capacity-planning` <-> `incentive-plan-review` -> `sales-scorecard-design` -> `market-scenario-planning`
+- **Weekly Forecast:** `sales-intelligence-crm-data-readiness` -> `sales-intelligence-forecast-call` -> `sales-intelligence-pipeline-review` -> `sales-intelligence-executive-sales-brief`
+- **Quarter Close:** `sales-intelligence-forecast-accuracy-audit` -> `sales-intelligence-win-loss-analysis` -> `sales-intelligence-discount-leakage-analysis` -> `sales-intelligence-executive-sales-brief`
+- **Annual Planning:** `sales-intelligence-quota-capacity-planning` <-> `sales-intelligence-incentive-plan-review` -> `sales-intelligence-sales-scorecard-design` -> `sales-intelligence-market-scenario-planning`
 
 ## 5. Script & Testing Conventions
 
@@ -82,6 +82,6 @@ Skills never call each other programmatically inside scripts; instead they compo
 ## 6. Road to v1.0 (Current Gaps in v0.1.0)
 
 - Implement cross-skill scripts: `validate_schema.py`, `render_numbers.py`, `number_trace.py`, plus `assets/output-template.md` across the remaining 14 skills.
-- Implement domain scripts for the 11 method-only skills and remaining scripts for `pipeline-review`, `forecast-accuracy-audit`, and `sales-adoption-diagnosis`.
+- Implement domain scripts for the 11 method-only skills and remaining scripts for `sales-intelligence-pipeline-review`, `sales-intelligence-forecast-accuracy-audit`, and `sales-intelligence-sales-adoption-diagnosis`.
 - Verify the 24 `audit_status: added` entries in `bibliography/bibliography.yaml` and automate grade/wording-cap checks in `tools/check_citations.py` and `tools/lint_skill.py`.
 - Add executable routing tests and automated eval runners for `evals/*/evals.yaml`.

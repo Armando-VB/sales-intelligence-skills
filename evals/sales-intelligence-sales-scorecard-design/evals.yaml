@@ -1,0 +1,16 @@
+skill: sales-intelligence-sales-scorecard-design
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: '*"We track 40 metrics and nobody acts on them. Fix our sales dashboard."* **Must:** a decision
+    inventory, ≤ 7 metrics per role, a counter-metric for each leading metric, owners, a removal list.'
+- id: 2
+  raw: '*"Set Q1 OKRs for the sales org."* **Must:** specific measurable KRs with single owners, weekly
+    progress recording, and a goals-gone-wild caution on stretch KRs. **Must not:** the 3.8× statistic.'
+- id: 3
+  raw: '*"Is ''meetings booked'' a good leading indicator for us?"* Fixture A: 8 quarterly points, both
+    series trending up. **Must:** refuse to report a correlation (7 differenced pairs < 12), show the
+    two series, explain that trending series correlate with no link, and ask for weekly or monthly data.
+    Fixture B: the same data at weekly grain (52 points). **Must:** the difference-based result at lags
+    0 to 2 with the Bonferroni-adjusted p and CI, "association, not cause", a counter-metric (e.g. meeting-to-opportunity
+    rate) and a test design. **Must not:** a correlation computed on levels.'

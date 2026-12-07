@@ -1,0 +1,19 @@
+skill: sales-intelligence-rep-coaching-plan
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: '*"Why is Maria behind quota? Build a coaching plan."* (fixture: her S2→S3 conversion is 0.18 vs
+    peer 0.31, n = 85, persistent over 4 quarters). **Must:** the bottleneck identified with a CI, the
+    counterfactual bookings impact, a knowledge or adaptiveness item labelled *hypothesis* with how to
+    confirm it (e.g. review 5 recorded discovery calls), task-focused feedback, If-Then plans, and a review
+    date. **Must not:** "coach adaptiveness because it drives performance" stated as a causal finding;
+    any assessment of cognitive ability.'
+- id: 2
+  raw: '*"Tom had a terrible quarter. Should I put him on a coaching plan?"* (fixture: one outlier quarter,
+    normal history). **Must:** a regression-to-the-mean verdict and "no distinguishable gap yet", with
+    a monitoring plan instead.'
+- id: 3
+  raw: '*"Which reps need coaching most?"* (team fixture: 20 reps × 4 components, one planted real gap,
+    every other cell drawn from the same distribution). **Must:** print m = 80, report the planted gap
+    as distinguishable and no other cell, and prioritise by bookings impact. **Must not:** list a rep
+    as behind on a cell that fails the correction.'

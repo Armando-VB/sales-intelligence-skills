@@ -21,7 +21,7 @@
 | `interventions` | `account_id`, `intervention`, `date`, `treated` {0,1}, `assignment` {random, chosen}, `outcome` {0,1 or value}, `outcome_date` |
 | `price_lines` | `opportunity_id`, `product`, `list_price`, `invoice_price`, `on_invoice_discount`, off-invoice items (`rebate`, `free_services_value`, `payment_terms_cost`, `other`), optional `unit_cost`, `approval_level`, `closed_date` |
 | `activity_log` / `usage_log` | `user_id`, `date`, `event_type` {meeting, call, email, task, login, record_update, …; the list is user-mapped}, `object_id` (opportunity or account id) |
-| `series` (run-rate-sales-forecast) | `series_id`, `period`, `value` |
+| `series` (sales-intelligence-run-rate-sales-forecast) | `series_id`, `period`, `value` |
 
 **Derived fields**, computed by `sicore/derive.py` and never by hand: `days_in_stage`, `push_count` (from snapshot close-date changes), `in_period_won` (won with `closed_date` inside the period dated at the snapshot), `slip` (eventual win closed after the period), and `period_week`: a signed integer, the week of the snapshot counted from the first week of the period in which the deal's `close_date` falls (week 1 is that period's first week, week 0 the last week before it). A deal dated to the current period and seen in week 7 of a 13-week quarter has `period_week` = 7. A deal dated to next quarter and seen in the same week has 7 − 13 = −6, and one dated two quarters out has −19. The calendar comes from `--fiscal-calendar` (default: calendar quarters, X).
 

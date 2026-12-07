@@ -1,5 +1,5 @@
 {
-  "_note": "Synthetic fixture: Q3 week 7 summary tables for forecast-call and pipeline-review golden tests. Figures are invented for testing, not findings. Amounts in $k.",
+  "_note": "Synthetic fixture: Q3 week 7 summary tables for sales-intelligence-forecast-call and sales-intelligence-pipeline-review golden tests. Figures are invented for testing, not findings. Amounts in $k.",
   "period": "Q3", "week_of_period": 7, "target": 4200, "closed_to_date": 1650,
   "split_min_n": 30, "push_threshold": 2,
   "deals": [

@@ -1,0 +1,16 @@
+skill: sales-intelligence-crm-data-readiness
+status: specified, not yet executed
+cases:
+- id: 1
+  raw: '*"Here''s our Q3 opportunity export, can we use it to forecast next quarter?"* (fixture: current-state
+    only, 0 lost deals). **Must:** a "Not ready for sales-intelligence-forecast-call" verdict citing no history and no lost
+    deals (survivorship), a degraded-mode option, and a fix list with an owner per row. **Must not:**
+    a quality "score out of 100" with no per-use verdict.'
+- id: 2
+  raw: '*"Audit our pipeline data quality before the board meeting."* (fixture: 7% duplicate IDs, 40%
+    missing next steps in S3+). **Must:** exact %s from the script, ranked fixes, the cue-based rule for
+    next steps.'
+- id: 3
+  raw: '*"Our pipeline total in the dashboard doesn''t match finance''s number, why?"* (fixture: mixed
+    currencies plus won deals still open). **Must:** detect the currency mix and status inconsistency
+    with counts. No speculation beyond the data.'

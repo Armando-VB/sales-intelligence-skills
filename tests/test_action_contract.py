@@ -5,7 +5,7 @@ GOOD = HEAD + """| 1 | D04: `push_count` = 2 and `last_activity_date` 19 days ag
 | 2 | D07 (900k): `stage` is still S3 in the Friday wk 7 snapshot | VP Sales requests a sponsor-to-sponsor call. D07 stays out of Commit until `stage` = S4 | VP Sales | Tue wk 8 | meeting event on D07 |
 | 3 | Any deal with `forecast_category` = commit has its `close_date` moved (its `push_count` rises) | It is moved out of Commit | RevOps lead | Weekly at each snapshot (Fridays) | Snapshot diff report |
 | 4 | The Thursday call to the CEO differs from the reference-class P50 by > 5% (X) | The difference is entered in `forecast_submissions` with a `reason_code` | VP Sales | Thu wk 7 | A `forecast_submissions` row for Q3 wk 7 |
-| 5 | Quarter close: Q3 `actuals` posted | Run forecast-accuracy-audit on the model, rep, manager and VP levels | RevOps lead | Quarterly (week 1 after close) | Audit envelope filed |
+| 5 | Quarter close: Q3 `actuals` posted | Run sales-intelligence-forecast-accuracy-audit on the model, rep, manager and VP levels | RevOps lead | Quarterly (week 1 after close) | Audit envelope filed |
 | 6 | `inputs.mode` = summary in this run | Export the week-7 deal-level snapshot rows | RevOps lead | Mon wk 8 | Next run reports `inputs.mode` = snapshot |
 """
 
