@@ -42,12 +42,20 @@ def require_deal_fields(deals: object, fields: Sequence[str] = ("id", "stage", "
         raise InputValidationError("deals must be a list", missing=["deals"])
 
     missing: list[str] = []
+    seen_ids: set[str] = set()
+    dups: list[str] = []
     for idx, d in enumerate(deals):
         if not isinstance(d, dict):
             raise InputValidationError(f"deal at index {idx} must be an object")
         for f in fields:
             if f not in d or d[f] is None or (isinstance(d[f], str) and not d[f].strip()):
                 missing.append(f"deals[{idx}].{f}")
+        if "id" in fields and d.get("id") is not None:
+            did = str(d["id"]).strip()
+            if did:
+                if did in seen_ids and did not in dups:
+                    dups.append(did)
+                seen_ids.add(did)
         if "amount" in fields and "amount" in d and d["amount"] is not None:
             amt = d["amount"]
             if isinstance(amt, bool) or not isinstance(amt, (int, float)) or not math.isfinite(amt) or amt < 0:
@@ -55,6 +63,8 @@ def require_deal_fields(deals: object, fields: Sequence[str] = ("id", "stage", "
 
     if missing:
         raise InputValidationError("missing required deal fields", missing=missing)
+    if dups:
+        raise InputValidationError(f"duplicate deal id(s): {', '.join(dups)}")
     return deals
 
 

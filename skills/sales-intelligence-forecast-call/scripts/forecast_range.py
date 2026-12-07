@@ -29,6 +29,7 @@ for p in (
     sys.path.insert(0, p)
 
 from reference_class import _parse_what_if, assign  # noqa: E402
+from sicore import VERSION  # noqa: E402
 from sicore.io import InputValidationError, load_json_input, run_cli  # noqa: E402
 from sicore.stats import quantile_from_pmf  # noqa: E402
 
@@ -78,21 +79,21 @@ def summarise_exact(deals, closed, target, call_pairs, cost_ratio=None, max_work
     ps = [pmf[x] for x in xs]
     ev = sum(a * p for a, p in deals)
     var = sum(a * a * p * (1 - p) for a, p in deals)
-    q = lambda f: closed + quantile_from_pmf(xs, ps, f)
-    tail = lambda thr: sum(pr for x, pr in pmf.items() if closed + x >= thr - 1e-9)
+    tail_base = 0 if closed is None else closed
+    tail = lambda thr: sum(pr for x, pr in pmf.items() if tail_base + x >= thr - 1e-9)
     out = {
         "ev_open": ev,
-        "ev_total": closed + ev,
+        "ev_total": None if closed is None else (closed + ev),
         "sd": var ** 0.5,
-        "p10": q(0.10),
-        "p50": q(0.50),
-        "p90": q(0.90),
-        "p_ge_target": tail(target),
+        "p10": tail_base + quantile_from_pmf(xs, ps, 0.10),
+        "p50": tail_base + quantile_from_pmf(xs, ps, 0.50),
+        "p90": tail_base + quantile_from_pmf(xs, ps, 0.90),
+        "p_ge_target": None if target is None else tail(target),
         "p_ge_calls": {lbl: tail(val) for lbl, val in call_pairs},
         "mass": sum(ps),
     }
     if cost_ratio:  # cost of calling too high / too low; critical fractile cu/(cu+co)
-        out["loss_call"] = q(1 / (1 + cost_ratio))
+        out["loss_call"] = tail_base + quantile_from_pmf(xs, ps, 1 / (1 + cost_ratio))
         out["loss_fractile"] = 1 / (1 + cost_ratio)
     return out
 
@@ -134,6 +135,7 @@ def run_monte_carlo(scored_rows, closed, target, call_pairs, cost_ratio=None, se
     totals_d.sort()
 
     out = {}
+    tail_base = 0 if closed is None else closed
     for name, key, arr in (
         ("reference_class", "p_count", totals_c),
         ("size_sensitivity", "p_dollar", totals_d),
@@ -141,24 +143,24 @@ def run_monte_carlo(scored_rows, closed, target, call_pairs, cost_ratio=None, se
         deals = [(r["amount"], r[key]) for r in scored_rows]
         ev = sum(a * p for a, p in deals)
         var = sum(a * a * p * (1 - p) for a, p in deals)
-        p_target = _mc_tail(arr, closed, target)
-        p_calls = {lbl: _mc_tail(arr, closed, val) for lbl, val in call_pairs}
+        p_target = None if target is None else _mc_tail(arr, tail_base, target)
+        p_calls = {lbl: _mc_tail(arr, tail_base, val) for lbl, val in call_pairs}
         se_calls = {lbl: _mc_se(pv, draws) for lbl, pv in p_calls.items()}
         entry = {
             "ev_open": ev,
-            "ev_total": closed + ev,
+            "ev_total": None if closed is None else (closed + ev),
             "sd": var ** 0.5,
-            "p10": _mc_quantile(arr, closed, 0.10),
-            "p50": _mc_quantile(arr, closed, 0.50),
-            "p90": _mc_quantile(arr, closed, 0.90),
+            "p10": _mc_quantile(arr, tail_base, 0.10),
+            "p50": _mc_quantile(arr, tail_base, 0.50),
+            "p90": _mc_quantile(arr, tail_base, 0.90),
             "p_ge_target": p_target,
             "p_ge_calls": p_calls,
-            "mc_se_target": _mc_se(p_target, draws),
+            "mc_se_target": None if p_target is None else _mc_se(p_target, draws),
             "mc_se_calls": se_calls,
             "mass": 1.0,
         }
         if cost_ratio:
-            entry["loss_call"] = _mc_quantile(arr, closed, 1 / (1 + cost_ratio))
+            entry["loss_call"] = _mc_quantile(arr, tail_base, 1 / (1 + cost_ratio))
             entry["loss_fractile"] = 1 / (1 + cost_ratio)
         out[name] = entry
     return out
@@ -240,12 +242,16 @@ def run(
 
     opp_types = sorted({r["opp_type"] for r in rows})
     if len(opp_types) > 1:
+        targets_by_ot = data.get("targets_by_opp_type") or {}
+        closed_by_ot = data.get("closed_by_opp_type") or {}
         by_ot = {}
         for ot in opp_types:
             ot_scored = [r for r in scored_rows if r["opp_type"] == ot]
             ot_unscored = [r for r in unscored_rows if r["opp_type"] == ot]
+            ot_target = targets_by_ot.get(ot)
+            ot_closed = closed_by_ot.get(ot) if ot in closed_by_ot else (0 if ot_target is not None else None)
             ot_res, _ = _compute_pair(
-                ot_scored, ot_unscored, 0, target, [], cost_ratio, seed, draws, method, max_exact_states, []
+                ot_scored, ot_unscored, ot_closed, ot_target, [], cost_ratio, seed, draws, method, max_exact_states, []
             )
             by_ot[ot] = ot_res
         res["by_opp_type"] = by_ot
@@ -297,7 +303,7 @@ def main():
         "results": res,
         "assumptions": assumptions,
         "warnings": warnings,
-        "version": "0.1.0",
+        "version": VERSION,
     }, indent=2))
 
 

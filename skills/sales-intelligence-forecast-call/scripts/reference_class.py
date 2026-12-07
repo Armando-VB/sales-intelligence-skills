@@ -9,6 +9,7 @@ Usage: python reference_class.py --input fixture.json [--what-if D07=S4]
 """
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -18,20 +19,45 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "shared"))
 
+from sicore import VERSION  # noqa: E402
 from sicore.io import InputValidationError, load_json_input, require_deal_fields, run_cli  # noqa: E402
 from sicore.stats import laplace, wilson  # noqa: E402
 
 UNSCORED_N = 10   # X: below this a class is not scored
 LOW_N = 30        # X: 10 <= n < 30 is low-n (Laplace)
+CANONICAL_OPP_TYPES = {"new_business", "expansion", "renewal"}
 
 
-def _has_typed_classes(classes):
-    """Return True if any class key uses '<opp_type>|<stage>[|<push>]' naming."""
+def _partition_class_keys(classes):
+    """Split class keys into typed ('<opp_type>|<stage>...') and flat ('<stage>...') sets."""
+    typed_keys, flat_keys = set(), set()
     for k in classes:
         parts = k.split("|")
         if len(parts) >= 2 and not parts[1].startswith(("<", ">=")):
-            return True
-    return False
+            typed_keys.add(k)
+        else:
+            flat_keys.add(k)
+    return typed_keys, flat_keys
+
+
+def _validate_classes(classes):
+    if not isinstance(classes, dict):
+        raise InputValidationError("classes must be an object", missing=["classes"])
+    for k, cell in classes.items():
+        if not isinstance(cell, dict):
+            raise InputValidationError(f"class '{k}' must be an object")
+        for req in ("won", "n"):
+            if req not in cell or cell[req] is None:
+                raise InputValidationError(f"class '{k}' missing required '{req}'", missing=[f"classes.{k}.{req}"])
+        won, n = cell["won"], cell["n"]
+        if isinstance(won, bool) or not isinstance(won, int) or isinstance(n, bool) or not isinstance(n, int):
+            raise InputValidationError(f"class '{k}' won and n must be integers")
+        if n < 0 or won < 0 or won > n:
+            raise InputValidationError(f"class '{k}' has invalid counts (won={won}, n={n}; require 0 <= won <= n)")
+        dr = cell.get("dollar_rate")
+        if dr is not None:
+            if isinstance(dr, bool) or not isinstance(dr, (int, float)) or not math.isfinite(dr) or not (0.0 <= dr <= 1.0):
+                raise InputValidationError(f"class '{k}' dollar_rate must be in [0, 1] (got {dr!r})")
 
 
 def class_key(base_stage, pushes, classes, split_min_n, push_threshold):
@@ -63,24 +89,44 @@ def assign(data, overrides=None, warnings_out=None):
         raise InputValidationError("missing required fields", missing=missing)
     deals = require_deal_fields(data["deals"], ("id", "stage", "amount"))
     classes = data["classes"]
-    if not isinstance(classes, dict):
-        raise InputValidationError("classes must be an object", missing=["classes"])
+    _validate_classes(classes)
 
-    typed = _has_typed_classes(classes)
-    opp_types = {d.get("opp_type", "new_business") for d in deals}
-    if len(opp_types) > 1 and not typed:
+    typed_keys, flat_keys = _partition_class_keys(classes)
+    if typed_keys and flat_keys:
+        raise InputValidationError(
+            "ambiguous classes schema: cannot mix typed ('<opp_type>|<stage>') and flat ('<stage>') keys"
+        )
+    typed = bool(typed_keys)
+    allowed_opp_types = CANONICAL_OPP_TYPES | {k.split("|", 1)[0] for k in typed_keys}
+
+    resolved_opp_types = set()
+    missing_opp_type = False
+    for d in deals:
+        raw_ot = d.get("opp_type")
+        if raw_ot is None:
+            missing_opp_type = True
+            ot = "new_business"
+        else:
+            ot = str(raw_ot).strip()
+            if ot not in allowed_opp_types:
+                raise InputValidationError(f"deal {d['id']} has unrecognized opp_type '{ot}'")
+        resolved_opp_types.add(ot)
+
+    if len(resolved_opp_types) > 1 and not typed:
         raise InputValidationError(
             "cannot pool opp_type values with flat untyped classes; provide '<opp_type>|<stage>' keys"
         )
+    if typed and missing_opp_type and warnings_out is not None:
+        warnings_out.append("one or more deals missing opp_type in typed-class mode; defaulted to 'new_business'")
 
     split_min_n = data.get("split_min_n", 30)
     push_threshold = data.get("push_threshold", 2)
     out = []
     warned_pushes = False
     for d in deals:
-        opp_type = d.get("opp_type", "new_business")
+        opp_type = str(d["opp_type"]).strip() if d.get("opp_type") is not None else "new_business"
         stage = overrides.get(d["id"], d["stage"])
-        base_stage = f"{opp_type}|{stage}" if (typed or f"{opp_type}|{stage}" in classes) else stage
+        base_stage = f"{opp_type}|{stage}" if typed else stage
         pushes = d.get("pushes", d.get("push_count"))
         if pushes is None and warnings_out is not None and not warned_pushes:
             warnings_out.append("one or more deals missing pushes; used whole-stage class without push split")
@@ -141,8 +187,8 @@ def main():
         "inputs": {"mode": "summary", "deals": len(res)},
         "results": {"deals": res},
         "assumptions": {"split_min_n": data.get("split_min_n", 30)},
-        "warnings": warnings,
-        "version": "0.1.0",
+        "warnings": list(dict.fromkeys(warnings)),
+        "version": VERSION,
     }, indent=2))
 
 

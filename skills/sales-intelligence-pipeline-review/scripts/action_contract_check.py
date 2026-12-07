@@ -31,8 +31,12 @@ COMPARATORS = re.compile(
 )
 CADENCES = ["daily", "weekly at each snapshot", "weekly", "monthly", "quarterly", "per occurrence"]
 VAGUE_PREFIX = re.compile(r"^(?:review|improve|focus on|optimise|optimize|monitor|look into)\b", re.I)
+SNAPSHOT_PHRASE = re.compile(
+    r"\b(?:at|in|after|each|weekly|friday|monday)\b[^|]*\bsnapshot\b|\bsnapshot\s+(?:diff|posted|taken|run)\b",
+    re.I,
+)
 CONCRETE_DELIVERABLE = re.compile(
-    r"(?:sales-intelligence-[a-z0-9-]+|=|checklist|criteria|snapshot|table|plan\b|envelope|flag\b|owner\b)",
+    r"(?:sales-intelligence-[a-z0-9-]+|=|checklist|criteria|snapshot|table|envelope)",
     re.I,
 )
 MAX_ACTIONS = 7
@@ -93,7 +97,7 @@ def _has_field_token(cue, fields):
     for f in fields:
         esc = re.escape(f)
         if f in AMBIGUOUS_FIELDS:
-            if re.search(rf"`{esc}`", cue) or re.search(rf"\b{esc}\b\s*(?:[=<>≥≤:]|is\b|in\b)", cue):
+            if re.search(rf"`{esc}`", cue) or re.search(rf"\b{esc}\b\s*(?:[=<>≥≤:])", cue):
                 return True
         else:
             if re.search(rf"`?\b{esc}\b`?", cue):
@@ -106,16 +110,19 @@ def check_row(r, vocab=None):
     errs = []
     cue = col(r, "if")
     low = cue.lower()
-    has_event = any(e.lower() in low for e in events)
+    standalone_events = [e for e in events if e.lower() != "snapshot"]
+    has_standalone_event = any(e.lower() in low for e in standalone_events)
+    has_snapshot_event = "snapshot" in [e.lower() for e in events] and bool(SNAPSHOT_PHRASE.search(cue))
     has_token = (
         _has_field_token(cue, fields)
-        or has_event
+        or has_standalone_event
+        or has_snapshot_event
         or any(a.lower() in low for a in aliases)
         or bool(re.search(r"`(inputs|results)\.[\w.]+`", cue))
     )
     if not has_token:
         errs.append("If: no observable token (canonical field, declared event or script output path)")
-    if not (COMPARATORS.search(cue) or has_event):
+    if not (COMPARATORS.search(cue) or has_standalone_event):
         errs.append("If: no threshold, comparator or state")
     owner = col(r, "owner")
     if not owner or re.search(r"\band\b|/|,|\(", owner):

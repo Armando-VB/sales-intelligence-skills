@@ -4,12 +4,12 @@ Fifteen AI-agnostic **Agent Skills** for commercial and revenue analytics (forec
 
 Built to follow the open [Agent Skills](https://agentskills.io) format so every skill works cleanly across **Antigravity / Gemini**, **Claude**, **Codex**, **Cursor**, and compatible agent runtimes.
 
-## Status: v0.1.1
+## Status: v0.1.2
 
 | Part | State |
 |---|---|
 | 15 `SKILL.md` specifications, descriptions, methods, rule tables, guardrails, and vendored `shared/` | Complete and validated by `tools/lint_skill.py` (including CLI flag alignment) and `tools/sync_shared.py --check` |
-| `sales-intelligence-forecast-call` scripts (`validate_schema`, `reference_class`, `forecast_range` with Monte Carlo fallback & `opp_type` separation, `commit_check`, `coverage`, `fva`, `calibration`) and cross-skill `action_contract_check` | **Implemented and tested; 53 pytest tests pass** against golden values (e.g. `P(>= $4.2M) = 0.2748`), robustness edge cases, Monte Carlo scaling, and Salesforce/HubSpot CSV mapping |
+| `sales-intelligence-forecast-call` scripts (`validate_schema`, `reference_class`, `forecast_range` with Monte Carlo fallback & `opp_type` separation, `commit_check`, `coverage`, `fva`, `calibration`) and cross-skill `action_contract_check` | **Implemented and tested; 64 pytest tests pass** against golden values (e.g. `P(>= $4.2M) = 0.2748`), robustness edge cases, Monte Carlo scaling, and real Salesforce/HubSpot CSV exports |
 | Remaining planned scripts (number binding/trace, deal-level logistic size models, other skills' domain scripts) | **Not yet implemented.** Each `SKILL.md` lists implemented vs. pending scripts/flags and refuses to invent outputs for missing tools |
 | Evals | Test cases are specified in `evals/<skill>/evals.yaml` but **not yet executed**; routing evals not yet written |
 | Bibliography | 70 entries; **24 are marked `added` and unverified** against DOI/publisher records |

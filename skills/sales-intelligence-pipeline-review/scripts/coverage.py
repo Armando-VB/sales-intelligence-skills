@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "shared"))
 
 from reference_class import assign  # noqa: E402
+from sicore import VERSION  # noqa: E402
 from sicore.io import InputValidationError, load_json_input, run_cli  # noqa: E402
 
 
@@ -75,7 +76,7 @@ def main():
     data = load_json_input(args.input, required=["deals", "classes", "target", "closed_to_date"])
     warnings = []
     res = compute(data, warnings_out=warnings)
-    print(json.dumps({"results": res, "warnings": list(dict.fromkeys(warnings)), "version": "0.1.0"}, indent=2))
+    print(json.dumps({"results": res, "warnings": list(dict.fromkeys(warnings)), "version": VERSION}, indent=2))
 
 
 if __name__ == "__main__":

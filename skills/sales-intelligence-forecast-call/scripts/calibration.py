@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # vendored layout: sicore/ sits next to the scripts
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "shared"))
 
+from sicore import VERSION  # noqa: E402
 from sicore.io import InputValidationError, load_json_input, run_cli  # noqa: E402
 from sicore.stats import chi2_ppf, t_ppf_975, wilson  # noqa: E402
 
@@ -61,7 +62,7 @@ def main():
     ap.add_argument("--input", required=True, help="JSON input file containing history")
     args = ap.parse_args()
     data = load_json_input(args.input, required=["history"])
-    print(json.dumps({"results": compute(data["history"]), "version": "0.1.0"}, indent=2))
+    print(json.dumps({"results": compute(data["history"]), "version": VERSION}, indent=2))
 
 
 if __name__ == "__main__":
